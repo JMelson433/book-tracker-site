@@ -1081,6 +1081,29 @@ def test_average_page_route() -> None:
 
     assert_equal(page.state, state)
 
+test_find_book_index()
+test_filter_finished_books()
+test_filter_books_by_genre()
+test_calculate_total_pages()
+test_calculate_average_pages()
+test_count_finished()
+test_most_finished_genre()
+test_award_points()
+
+test_index_route()
+test_add_book_route()
+test_save_book_route()
+test_all_books_route()
+test_filter_finished_route()
+test_filter_genre_route()
+test_show_genre_route()
+test_update_progress_route()
+test_save_progress_route()
+test_add_review_route()
+test_save_review_route()
+test_update_points_route()
+test_total_route()
+test_average_page_route()
 
 # --------------------------------------------------
 # START THE WEBSITE
