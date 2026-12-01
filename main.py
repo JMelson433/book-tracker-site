@@ -247,6 +247,12 @@ def index(state: State) -> Page:
             "Points earned: " + str(state.points),
             "Reading goal: " + str(state.goal) + " books"
         ]),
+        Header("Goal summary",2),
+        BulletedList([
+            "Reading goal: " + str(state.goal),
+            "Books completed: " + str(state.books_completed),
+            "Books remaining: " + str(books_remaining(state)),
+        ]),
         HorizontalRule(),
         Header("Book Tracker Pages", 2),
         Button("Add a Book", "add_book"),
@@ -257,12 +263,20 @@ def index(state: State) -> Page:
         Button("Add a Book Review", "add_review"),
         Button("Update Points", "update_points"),
         Button("View Statistics", "total"),
-        Button("View Average Pages", "average_page")
+        Button("View Average Pages", "average_page"),
+        Button("Set Reading Goal", "set_goal")
     ]
 
     return Page(state, content)
 
+def books_remaining(state: State) -> int:
+    """Calculate how many books remain in the reading goal."""
+    remaining = state.goal - state.books_completed
 
+    if remaining < 0:
+        remaining = 0
+
+    return remaining
 # --------------------------------------------------
 # ADDING BOOKS
 # --------------------------------------------------
@@ -634,7 +648,40 @@ def save_progress(
         Button("Back Home", "index")
     ])
 
+@route
+def set_goal(state: State) -> Page:
+    """Let the user choose a reading goal."""
+    content = [
+        Header("Set Your Reading Goal"),
+        Text("How many books would you like to finish?"),
+        TextBox("goal", "12"),
+        Button("Save Goal", "save_goal"),
+        Button("Back Home", "index")
+    ]
+    return Page(state, content)
+    
+@route
+def save_goal(state: State, goal: int) -> Page:
+    """Save the user's reading goal."""
+    if goal < 1:
+        return Page(state, [
+            Header("Invalid Goal"),
+            "Please enter a goal of at least 1 book.",
+            Button("Try Again", "set_goal")
+        ])
 
+    new_state = State(
+        state.books,
+        state.points,
+        goal,
+        state.books_completed
+    )
+
+    return Page(new_state, [
+        Header("Goal Saved!"),
+        "Your new reading goal is " + str(goal) + " books.",
+        Button("Back Home", "index")
+    ])
 # --------------------------------------------------
 # BOOK REVIEWS
 # --------------------------------------------------
