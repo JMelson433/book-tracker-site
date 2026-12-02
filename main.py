@@ -10,8 +10,8 @@ set_site_information(
     planning = ["Copy of CS1 Final Project 0_ Pick a Problem.docx","Copy of CS1 Final Project 1_ Design.docx"],
     links =["https://github.com/JMelson433/book-tracker-site"]
 )
-hide_debug_information()
-set_website_framed(False)
+#hide_debug_information()
+#set_website_framed(False)
     
 set_website_style("daub")
 
@@ -247,6 +247,7 @@ def index(state: State) -> Page:
     """
     content = [
         Header("My Book Tracker"),
+        Text("test if this is the newest run or not"),
         "Welcome to your own personal book tracker!" + "\n",
         "Are you ready to build your own library, while trying to collect the most points possible?",
         HorizontalRule(),
