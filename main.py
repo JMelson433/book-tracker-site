@@ -219,6 +219,15 @@ def award_points(state: State) -> State:
     state.books_completed = completed
     return state
 
+def books_remaining(state: State) -> int:
+    """Calculate how many books remain in the reading goal."""
+    remaining = state.goal - state.books_completed
+
+    if remaining < 0:
+        remaining = 0
+
+    return remaining
+
 #------------------------------------
 # HOME PAGE
 #------------------------------------
