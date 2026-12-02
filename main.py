@@ -255,16 +255,16 @@ def index(state: State) -> Page:
         ]),
         HorizontalRule(),
         Header("Book Tracker Pages", 2),
+        Button("Set Reading Goal", "set_goal"),
         Button("Add a Book", "add_book"),
         Button("View All Books", "all_books"),
         Button("View Finished Books", "filter_finished"),
         Button("Filter by Genre", "filter_genre"),
         Button("Update Reading Progress", "update_progress"),
         Button("Add a Book Review", "add_review"),
-        Button("Update Points", "update_points"),
+        Button("View Points", "update_points"),
         Button("View Statistics", "total"),
-        Button("View Average Pages", "average_page"),
-        Button("Set Reading Goal", "set_goal")
+        Button("View Average Pages", "average_page")
     ]
 
     return Page(state, content)
