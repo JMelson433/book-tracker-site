@@ -1,5 +1,6 @@
 from drafter import *
 from dataclasses import dataclass
+from bakery import assert_equal
 
 set_website_title("Personal Book Tracker")
 set_site_information(
@@ -278,14 +279,6 @@ def index(state: State) -> Page:
 
     return Page(state, content)
 
-def books_remaining(state: State) -> int:
-    """Calculate how many books remain in the reading goal."""
-    remaining = state.goal - state.books_completed
-
-    if remaining < 0:
-        remaining = 0
-
-    return remaining
 # --------------------------------------------------
 # ADDING BOOKS
 # --------------------------------------------------
