@@ -1156,6 +1156,67 @@ def test_average_page_route() -> None:
 
     assert_equal(page.state, state)
 
+def test_books_remaining() -> None:
+    """Test calculating the number of books left in the goal."""
+    state = make_test_state()
+
+    assert_equal(books_remaining(state), 11)
+
+    state.goal = 1
+    assert_equal(books_remaining(state), 0)
+
+    state.goal = 5
+    state.books_completed = 7
+    assert_equal(books_remaining(state), 0)
+
+
+def test_set_goal_route() -> None:
+    """Test that the goal form keeps the current state."""
+    state = make_test_state()
+
+    page = set_goal(state)
+
+    assert_equal(page.state, state)
+
+
+def test_save_goal_route() -> None:
+    """Test saving a new reading goal."""
+    state = make_test_state()
+
+    page = save_goal(state, 5)
+
+    assert_equal(page.state.goal, 5)
+
+    assert_equal(page.state.points, 10)
+    assert_equal(page.state.books_completed, 1)
+    assert_equal(page.state.books, state.books)
+
+
+def test_save_invalid_goal() -> None:
+    """Test that a goal below 1 is rejected."""
+    state = make_test_state()
+
+    page = save_goal(state, 0)
+    
+    assert_equal(page.state.goal, 12)
+
+
+def test_goal_countdown_after_finishing_book() -> None:
+    """Test that finishing a book reduces the remaining count."""
+    state = make_test_state()
+
+    assert_equal(books_remaining(state), 11)
+
+    # Finish the book that was previously being read.
+    page = save_progress(
+        state,
+        "Reading Book",
+        300,
+        "Finished"
+    )
+    assert_equal(page.state.books_completed, 2)
+    assert_equal(books_remaining(page.state), 10)
+
 test_find_book_index()
 test_filter_finished_books()
 test_filter_books_by_genre()
@@ -1179,6 +1240,12 @@ test_save_review_route()
 test_update_points_route()
 test_total_route()
 test_average_page_route()
+
+test_books_remaining()
+test_set_goal_route()
+test_save_goal_route()
+test_save_invalid_goal()
+test_goal_countdown_after_finishing_book()
 
 # --------------------------------------------------
 # START THE WEBSITE
