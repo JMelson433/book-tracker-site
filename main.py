@@ -463,7 +463,7 @@ def all_books(state: State) -> Page:
     content = [
         Header("All My Books"),
         Table([
-            [book.author,book.title,book.current_page,book.pages,book.progress]
+            [book.author,book.title,book.current_page,book.pages,book.progress,book.review]
             for book in state.books
         ]),
         Button("Add Another Book", "add_book"),
