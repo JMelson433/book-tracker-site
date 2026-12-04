@@ -6,7 +6,7 @@ set_site_information(
     author = "Jill Melson", 
     description = "Track one's reading, while providing easier organization and accessibility to further one's motivation. ",
     sources = "Drafter documentation and the textbook.",
-    planning = ["Copy of CS1 Final Project 0_ Pick a Problem.docx","Copy of CS1 Final Project 1_ Design.docx"],
+    planning = ["Copy of CS1 Final Project 0_ Pick a Problem.docx","Copy of CS1 Final Project 1_ Design.docx","Copy of CS1 Final Project 3_Feedback.docx"],
     links =["https://github.com/JMelson433/book-tracker-site"]
 )
 #hide_debug_information()
@@ -220,7 +220,16 @@ def award_points(state: State) -> State:
     return state
 
 def books_remaining(state: State) -> int:
-    """Calculate how many books remain in the reading goal."""
+    """ 
+    Calculates how many books need to be read to reach reading goal. 
+
+    Args:
+        state(State):the current state application of the site
+
+    Return: 
+        int: the remaining number of books needed to reach set goal. 
+    
+    """
     remaining = state.goal - state.books_completed
 
     if remaining < 0:
@@ -246,7 +255,6 @@ def index(state: State) -> Page:
     """
     content = [
         Header("My Book Tracker"),
-        Text("test if this is the newest run or not"),
         "Welcome to your own personal book tracker!" + "\n",
         "Are you ready to build your own library, while trying to collect the most points possible?",
         HorizontalRule(),
@@ -271,6 +279,7 @@ def index(state: State) -> Page:
         Button("View Finished Books", "filter_finished"),
         Button("Filter by Genre", "filter_genre"),
         Button("Update Reading Progress", "update_progress"),
+        LineBreak(),
         Button("Add a Book Review", "add_review"),
         Button("View Points", "update_points"),
         Button("View Statistics", "total"),
@@ -330,6 +339,8 @@ def add_book(state: State) -> Page:
             ["Select a genre"] + GENRES,
             "Select a genre"
         ),
+        
+        "\n",
         
         "\n",
         
@@ -451,7 +462,7 @@ def all_books(state: State) -> Page:
     content = [
         Header("All My Books"),
         Table([
-            [book.author,book.title,book.pages,book.progress]
+            [book.author,book.title,book.current_page,book.pages,book.progress]
             for book in state.books
         ]),
         Button("Add Another Book", "add_book"),
@@ -508,6 +519,9 @@ def filter_genre(state: State) -> Page:
             ["Select a genre"] + GENRES,
             "Select a genre"
         ),
+        
+        "\n",
+        
         Button("Show Books", "show_genre"),
         Button("Back Home", "index")
     ]
@@ -590,6 +604,8 @@ def update_progress(state: State) -> Page:
         ),
         
         "\n",
+
+        "\n",
         
         Button("Save Progress", "save_progress"),
         Button("Back Home", "index")
@@ -657,6 +673,7 @@ def set_goal(state: State) -> Page:
         Header("Set Your Reading Goal"),
         Text("How many books would you like to finish?"),
         TextBox("goal", "12"),
+        "\n",
         Button("Save Goal", "save_goal"),
         Button("Back Home", "index")
     ]
@@ -710,7 +727,7 @@ def add_review(state: State) -> Page:
 
         "\n",
         
-        Text("Write your review:"),
+        Text("Write a review:"),
         TextArea("review", ""),
         
         "\n",
