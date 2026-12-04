@@ -6,7 +6,7 @@ set_site_information(
     author = "Jill Melson", 
     description = "Track one's reading, while providing easier organization and accessibility to further one's motivation. ",
     sources = "Drafter documentation and the textbook.",
-    planning = ["Copy of CS1 Final Project 0_ Pick a Problem.docx","Copy of CS1 Final Project 1_ Design.docx","Copy of CS1 Final Project 3_Feedback.docx"],
+    planning = ["Copy of CS1 Final Project 0_ Pick a Problem.docx","Copy of CS1 Final Project 1_ Design.docx","Copy of CS1 Final Project 3_ Feedback.docx"],
     links =["https://github.com/JMelson433/book-tracker-site"]
 )
 #hide_debug_information()
@@ -589,6 +589,8 @@ def update_progress(state: State) -> Page:
         Header("Update Reading Progress"),
         "Enter the exact title of the book you want to update." +"\n",
         
+        "\n",
+        
         Text("Enter the book's title:"),
         TextBox("title", ""),
         
@@ -730,6 +732,8 @@ def add_review(state: State) -> Page:
         Text("Enter the book's title:"),
         TextBox("title", ""),
 
+        "\n",
+        
         "\n",
         
         Text("Write a review:"),
