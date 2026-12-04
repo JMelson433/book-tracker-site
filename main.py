@@ -279,7 +279,8 @@ def index(state: State) -> Page:
         Button("View Finished Books", "filter_finished"),
         Button("Filter by Genre", "filter_genre"),
         Button("Update Reading Progress", "update_progress"),
-        LineBreak(),
+        "\n",
+        "\n",
         Button("Add a Book Review", "add_review"),
         Button("View Points", "update_points"),
         Button("View Statistics", "total"),
@@ -521,6 +522,8 @@ def filter_genre(state: State) -> Page:
         ),
         
         "\n",
+
+        "\n",
         
         Button("Show Books", "show_genre"),
         Button("Back Home", "index")
@@ -719,6 +722,8 @@ def add_review(state: State) -> Page:
     content = [
         Header("Write a Book Review"),
         Text("Feel free to share your thoughts about a book!"),
+
+        "\n",
         
         "\n",
         
