@@ -679,6 +679,7 @@ def set_goal(state: State) -> Page:
         Text("How many books would you like to finish?"),
         TextBox("goal", "12"),
         "\n",
+        "\n",
         Button("Save Goal", "save_goal"),
         Button("Back Home", "index")
     ]
@@ -734,7 +735,6 @@ def add_review(state: State) -> Page:
 
         "\n",
         
-        "\n",
         
         Text("Write a review:"),
         TextArea("review", ""),
